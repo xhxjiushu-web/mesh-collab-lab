@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>协同网格合并实验室 — Blender 语义重放算法交互工作台</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <!-- 顶部固定导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btn-home" title="返回总览工作台">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#f5792a" stroke-width="2" fill="rgba(245,121,42,0.12)"/>
+            <polyline points="3,7 12,12 21,7" stroke="#f5792a" stroke-width="1.6"/>
+            <line x1="12" y1="12" x2="12" y2="22" stroke="#f5792a" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="2.2" fill="#4cc2ff"/>
+          </svg>
+        </span>
+        <span class="brand-text">协同网格合并实验室</span>
+      </button>
+
+      <nav class="top-nav" id="top-nav" aria-label="主导航">
+        <button class="nav-tab active" data-route="home">总览工作台</button>
+        <button class="nav-tab" data-route="cat-1">一·问题直觉 <span class="tab-count" id="cnt-cat-1">0/3</span></button>
+        <button class="nav-tab" data-route="cat-2">二·核心升级 <span class="tab-count" id="cnt-cat-2">0/3</span></button>
+        <button class="nav-tab" data-route="cat-3">三·原型实战 <span class="tab-count" id="cnt-cat-3">0/3</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="progress-pill" title="已掌握课程进度">
+          <span class="progress-dot"></span>
+          <span>进度 <strong id="progress-num">0 / 9</strong></span>
+        </div>
+        <button class="btn-cheat" id="btn-cheatsheet">
+          <span class="cheat-sq"></span>速查对照表
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容挂载区 -->
+  <main class="main-wrap" id="app-root">
+    <!-- 由 js/app.js 动态渲染 -->
+  </main>
+
+  <!-- 速查对照表全屏弹窗 -->
+  <div class="modal-backdrop hidden" id="cheatsheet-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="kicker"><span class="sq-orange"></span>讨论前 60 秒速览卡片</div>
+          <h2 id="modal-title">算法核心脉络与 8 个黄金数字速查表</h2>
+        </div>
+        <button class="btn-icon-close" id="btn-close-modal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body" id="cheatsheet-body">
+        <!-- 动态填充 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚本按依赖顺序加载（兼容 file:// 与 http://） -->
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/sims/simulators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
